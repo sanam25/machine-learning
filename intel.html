@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snehapoorvam Eligibility Checker - Government of Kerala</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                        url("{{ url_for('static', filename='bg.jpg') }}") center/cover no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 25px;
+            padding: 40px 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            width: 480px;
+            text-align: center;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .container img {
+            width: 90px;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: #064635;
+            margin-bottom: 10px;
+        }
+
+        p.subtitle {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            color: #064635;
+            margin: 10px 0 5px;
+            font-weight: 500;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #b3b3b3;
+            border-radius: 10px;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #0b7551;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #064635;
+        }
+
+        footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #444;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="{{ url_for('static', filename='kerala_logo.png') }}" alt="Kerala Government Logo">
+        <h2>Government of Kerala</h2>
+        <p class="subtitle">Snehapoorvam Scheme - Senior Citizen Eligibility Checker</p>
+
+        <form action="{{ url_for('predict') }}" method="post">
+            <label for="age">Age</label>
+            <input type="number" name="age" id="age" placeholder="Enter age" required>
+
+            <label for="income">Annual Income (₹)</label>
+            <input type="number" name="income" id="income" placeholder="Enter annual income" required>
+
+            <label for="gender">Gender</label>
+            <select name="gender" id="gender" required>
+                <option value="">Select</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="district">District</label>
+            <select name="district" id="district" required>
+                <option value="">Select District</option>
+                <option value="Thiruvananthapuram">Thiruvananthapuram</option>
+                <option value="Kollam">Kollam</option>
+                <option value="Pathanamthitta">Pathanamthitta</option>
+                <option value="Alappuzha">Alappuzha</option>
+                <option value="Kottayam">Kottayam</option>
+                <option value="Idukki">Idukki</option>
+                <option value="Ernakulam">Ernakulam</option>
+                <option value="Thrissur">Thrissur</option>
+                <option value="Palakkad">Palakkad</option>
+                <option value="Malappuram">Malappuram</option>
+                <option value="Kozhikode">Kozhikode</option>
+                <option value="Wayanad">Wayanad</option>
+                <option value="Kannur">Kannur</option>
+                <option value="Kasaragod">Kasaragod</option>
+            </select>
+
+            <label for="dependents">Number of Dependents</label>
+            <input type="number" name="dependents" id="dependents" placeholder="Enter dependents" required>
+
+            <button type="submit">Check Eligibility</button>
+        </form>
+
+        <footer>
+            © 2025 Government of Kerala | Department of Social Justice
+        </footer>
+    </div>
+</body>
+</html>
